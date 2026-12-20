@@ -1,3 +1,207 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Al Buen Raviol Maipú — sistema visual. Solo estilos; no altera lógica ni datos. */
+:root {
+  --raviol-red: #b52d32;
+  --raviol-red-deep: #922329;
+  --raviol-yellow: #efb83f;
+  --raviol-cream: #f6f2e9;
+  --raviol-paper: #fffefa;
+  --raviol-ink: #292722;
+  --raviol-muted: #77736b;
+  --raviol-line: #e9e2d7;
+}
+
+html, body, #root { min-height: 100%; margin: 0; }
+body {
+  background: var(--raviol-cream);
+  color: var(--raviol-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(239,184,63,.55);
+  outline-offset: 2px;
+}
+
+/* Contenedor principal: aprovecha el ancho de escritorio sin perder el formato móvil. */
+#root > div.min-h-\[100dvh\] {
+  background: var(--raviol-cream);
+}
+#root > div.min-h-\[100dvh\] > div.max-w-md {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  background: var(--raviol-paper);
+  box-shadow: 0 16px 56px rgba(48,37,25,.09);
+  border-inline: 1px solid rgba(117,91,60,.08);
+}
+
+/* Fondo, bordes y tipografía compartidos. */
+#root .bg-gray-50 { background-color: #faf8f3; }
+#root .bg-gray-100 { background-color: var(--raviol-cream); }
+#root .border-gray-100, #root .border-gray-200 { border-color: var(--raviol-line); }
+#root .text-gray-800, #root .text-gray-900 { color: var(--raviol-ink); }
+#root .text-gray-500, #root .text-gray-600 { color: var(--raviol-muted); }
+#root .shadow-sm { box-shadow: 0 4px 15px rgba(48,37,25,.055); }
+
+/* Cabecera de marca. */
+#root .bg-\[\#cc292b\] {
+  background-color: var(--raviol-red) !important;
+}
+#root .relative.bg-\[\#cc292b\] {
+  min-height: 220px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  background: linear-gradient(130deg, #922329 0%, #b52d32 58%, #c83c3c 100%) !important;
+  border-bottom: 5px solid var(--raviol-yellow);
+  box-shadow: 0 8px 24px rgba(99,30,28,.15);
+}
+#root img[alt="Al Buen Raviol Logo"] {
+  max-width: min(88%, 470px);
+  max-height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(45,15,12,.14));
+}
+
+/* Barra de estado y selector de categorías. */
+#root .sticky.top-0 {
+  border-bottom: 1px solid var(--raviol-line);
+  box-shadow: 0 5px 16px rgba(48,37,25,.045);
+}
+#root button.whitespace-nowrap.rounded-full {
+  min-height: 40px;
+  padding-inline: 17px;
+  letter-spacing: .005em;
+}
+#root button.bg-\[\#c82a2a\] { background-color: var(--raviol-red) !important; }
+#root button.text-\[\#c82a2a\] { color: var(--raviol-red) !important; }
+
+/* Catálogo y fotografías. */
+#root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border {
+  min-width: 0;
+  border: 1px solid var(--raviol-line);
+  border-radius: 17px;
+  background: var(--raviol-paper);
+  box-shadow: 0 5px 18px rgba(48,37,25,.065);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+#root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border img {
+  object-fit: cover;
+}
+#root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border h3 {
+  color: var(--raviol-ink);
+  font-size: .94rem;
+  line-height: 1.35;
+  letter-spacing: -.012em;
+}
+#root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border p {
+  line-height: 1.45;
+}
+#root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border span.font-black {
+  color: var(--raviol-red) !important;
+  font-size: 1.03rem;
+}
+#root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border button {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+#root .grid.grid-cols-1.gap-4 { gap: 16px; }
+
+/* Formularios, botones y paneles. */
+#root input:not([type="checkbox"]):not([type="radio"]),
+#root textarea, #root select {
+  border-color: #ded7cb;
+  border-radius: 10px;
+}
+#root input:not([type="checkbox"]):not([type="radio"]):focus,
+#root textarea:focus, #root select:focus {
+  border-color: var(--raviol-red);
+  --tw-ring-color: rgba(181,45,50,.18);
+}
+#root .rounded-xl, #root .rounded-lg { border-radius: 14px; }
+#root button.bg-\[\#c82a2a\], #root button.bg-red-600 {
+  background-color: var(--raviol-red);
+}
+#root button.bg-\[\#c82a2a\]:hover, #root button.bg-red-600:hover {
+  background-color: var(--raviol-red-deep);
+}
+
+/* Navegación inferior. */
+#root .border-t.border-gray-200.flex.justify-around {
+  background: rgba(255,254,250,.97);
+  border-top: 1px solid var(--raviol-line);
+  box-shadow: 0 -7px 22px rgba(48,37,25,.055);
+  backdrop-filter: blur(12px);
+}
+#root .border-t.border-gray-200.flex.justify-around button {
+  min-width: 64px;
+  border-radius: 12px;
+}
+
+/* Administración: lenguaje visual coherente, funciones intactas. */
+#root .bg-gray-900.text-white.p-4 {
+  background: linear-gradient(110deg, #292722, #403a32);
+  border-bottom: 3px solid var(--raviol-yellow);
+}
+#root .bg-white.p-4.rounded-xl,
+#root .bg-white.p-3.rounded-xl {
+  border: 1px solid var(--raviol-line);
+  box-shadow: 0 4px 16px rgba(48,37,25,.045);
+}
+
+/* Escritorio: catálogo en tres columnas con tarjetas fotográficas verticales. */
+@media (min-width: 760px) {
+  #root .grid.grid-cols-1.gap-4 {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    align-items: stretch;
+  }
+  #root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border {
+    min-height: 340px;
+    height: auto;
+    flex-direction: column;
+  }
+  #root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border > div:first-child {
+    width: 100%;
+    height: 205px;
+    flex: 0 0 205px;
+  }
+  #root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border > div:last-child {
+    width: 100%;
+    min-height: 135px;
+    padding: 16px 17px;
+  }
+  #root .px-4.py-4.space-y-6 { padding: 28px 34px 120px; }
+  #root .relative.bg-\[\#cc292b\] { min-height: 245px; }
+}
+@media (min-width: 1100px) {
+  #root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border > div:first-child {
+    height: 230px;
+    flex-basis: 230px;
+  }
+  #root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border { min-height: 370px; }
+}
+@media (max-width: 759px) {
+  #root > div.min-h-\[100dvh\] > div.max-w-md {
+    max-width: 100%;
+    box-shadow: none;
+    border: 0;
+  }
+  #root .relative.bg-\[\#cc292b\] { min-height: 190px; }
+}
+
+/* Respeta las preferencias de movimiento del sistema. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
