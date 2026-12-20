@@ -30,10 +30,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 /* Contenedor principal: aprovecha el ancho de escritorio sin perder el formato móvil. */
-#root > div.min-h-\\[100dvh\\] {
+#root > div.min-h-\[100dvh\] {
   background: var(--raviol-cream);
 }
-#root > div.min-h-\\[100dvh\\] > div.max-w-md {
+#root > div.min-h-\[100dvh\] > div.max-w-md {
   width: 100%;
   max-width: 1320px;
   margin-inline: auto;
@@ -51,10 +51,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 #root .shadow-sm { box-shadow: 0 4px 15px rgba(48,37,25,.055); }
 
 /* Cabecera de marca. */
-#root .bg-\\[\\#cc292b\\] {
+#root .bg-\[\#cc292b\] {
   background-color: var(--raviol-red) !important;
 }
-#root .relative.bg-\\[\\#cc292b\\] {
+#root .relative.bg-\[\#cc292b\] {
   min-height: 220px;
   padding-top: 30px;
   padding-bottom: 30px;
@@ -79,8 +79,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   padding-inline: 17px;
   letter-spacing: .005em;
 }
-#root button.bg-\\[\\#c82a2a\\] { background-color: var(--raviol-red) !important; }
-#root button.text-\\[\\#c82a2a\\] { color: var(--raviol-red) !important; }
+#root button.bg-\[\#c82a2a\] { background-color: var(--raviol-red) !important; }
+#root button.text-\[\#c82a2a\] { color: var(--raviol-red) !important; }
 
 /* Catálogo y fotografías. */
 #root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border {
@@ -127,10 +127,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   --tw-ring-color: rgba(181,45,50,.18);
 }
 #root .rounded-xl, #root .rounded-lg { border-radius: 14px; }
-#root button.bg-\\[\\#c82a2a\\], #root button.bg-red-600 {
+#root button.bg-\[\#c82a2a\], #root button.bg-red-600 {
   background-color: var(--raviol-red);
 }
-#root button.bg-\\[\\#c82a2a\\]:hover, #root button.bg-red-600:hover {
+#root button.bg-\[\#c82a2a\]:hover, #root button.bg-red-600:hover {
   background-color: var(--raviol-red-deep);
 }
 
@@ -179,7 +179,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     padding: 16px 17px;
   }
   #root .px-4.py-4.space-y-6 { padding: 28px 34px 120px; }
-  #root .relative.bg-\\[\\#cc292b\\] { min-height: 245px; }
+  #root .relative.bg-\[\#cc292b\] { min-height: 245px; }
 }
 @media (min-width: 1100px) {
   #root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border > div:first-child {
@@ -189,12 +189,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   #root .grid.grid-cols-1.gap-4 > .bg-white.rounded-xl.shadow-sm.border { min-height: 370px; }
 }
 @media (max-width: 759px) {
-  #root > div.min-h-\\[100dvh\\] > div.max-w-md {
+  #root > div.min-h-\[100dvh\] > div.max-w-md {
     max-width: 100%;
     box-shadow: none;
     border: 0;
   }
-  #root .relative.bg-\\[\\#cc292b\\] { min-height: 190px; }
+  #root .relative.bg-\[\#cc292b\] { min-height: 190px; }
 }
 
 /* Respeta las preferencias de movimiento del sistema. */
